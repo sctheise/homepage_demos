@@ -30,11 +30,19 @@ Only stop to ask if the input names no recognizable business name at all.
    - Keep the placeholder phone `(555) 555-01xx` — bump the last two digits to be
      unique per demo. Never invent a real-looking phone number.
 
-4. **Theme** (`<slug>/theme.css`): set `--color-primary/-dark` and `--color-accent/-dark`
-   to fit the trade — roofing: slate/rust · cleaning: fresh blue/teal · landscaping:
-   greens/earth · plumbing: navy/blue · electrical: charcoal/amber · painting: warm
-   neutral + bold accent. Set `--hero-image` to a fitting linear-gradient in those hues
-   (no external image URLs).
+4. **Theme** (`<slug>/theme.css`):
+   - **If the user attached a screenshot/mockup (e.g. from claude.ai/design) or gave
+     specific colors:** extract the palette and match it — primary, accent, and hero
+     treatment should visibly resemble the reference. Fonts too if identifiable
+     (web-safe/system stacks only). This takes priority over trade defaults.
+   - **Otherwise** pick trade defaults — roofing: slate/rust · cleaning: fresh
+     blue/teal · landscaping: greens/earth · plumbing: navy/blue · electrical:
+     charcoal/amber · painting: warm neutral + bold accent.
+   - Either way: set only tokens (`--color-primary/-dark`, `--color-accent/-dark`,
+     fonts, `--hero-image` as a linear-gradient in those hues; no external image URLs).
+   - If the reference design has a new SECTION/LAYOUT that tokens can't express,
+     don't fork it into the client folder — say so in the report and propose adding
+     it to shared/ + design_system/ as a follow-up.
 
 5. **Gallery**: add a card for the demo between `<!-- demo-list:start -->` and
    `<!-- demo-list:end -->` in the root `index.html`, matching the existing card markup.
