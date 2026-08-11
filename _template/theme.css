@@ -1,0 +1,13 @@
+/* Per-client theme — override design tokens ONLY. Components stay in shared/css/base.css.
+   Pick colors that fit the trade: roofing = slate/rust, cleaning = fresh blue/teal,
+   landscaping = greens, etc. */
+:root {
+  /* --color-primary: #1e5f8a; */
+  /* --color-primary-dark: #14425f; */
+  /* --color-accent: #e8842c; */
+  /* --color-accent-dark: #c96a15; */
+
+  /* Hero background — a real photo sells it. Use a royalty-free trade photo URL
+     or a local file in this folder, e.g.:
+     --hero-image: url("hero.jpg"); */
+}

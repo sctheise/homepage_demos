@@ -1,0 +1,22 @@
+<!-- @dsCard group="Colors" -->
+<link rel="stylesheet" href="../shared/css/base.css">
+<style>
+  body { padding: 1.5rem; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; }
+  .swatch { border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; }
+  .swatch div { height: 64px; }
+  .swatch p { margin: 0; padding: 0.5rem 0.75rem; font-size: 0.8rem; }
+  .swatch code { display: block; color: var(--color-ink-soft); font-size: 0.72rem; }
+</style>
+<h2>Color tokens</h2>
+<p class="section__lead">Every demo re-themes by overriding these custom properties in its <code>theme.css</code> — components never hardcode color.</p>
+<div class="swatches">
+  <figure class="swatch"><div style="background:var(--color-primary)"></div><p>Primary<code>--color-primary</code></p></figure>
+  <figure class="swatch"><div style="background:var(--color-primary-dark)"></div><p>Primary dark<code>--color-primary-dark</code></p></figure>
+  <figure class="swatch"><div style="background:var(--color-accent)"></div><p>Accent<code>--color-accent</code></p></figure>
+  <figure class="swatch"><div style="background:var(--color-accent-dark)"></div><p>Accent dark<code>--color-accent-dark</code></p></figure>
+  <figure class="swatch"><div style="background:var(--color-ink)"></div><p>Ink<code>--color-ink</code></p></figure>
+  <figure class="swatch"><div style="background:var(--color-ink-soft)"></div><p>Ink soft<code>--color-ink-soft</code></p></figure>
+  <figure class="swatch"><div style="background:var(--color-surface)"></div><p>Surface<code>--color-surface</code></p></figure>
+  <figure class="swatch"><div style="background:var(--color-border)"></div><p>Border<code>--color-border</code></p></figure>
+</div>

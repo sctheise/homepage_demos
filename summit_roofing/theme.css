@@ -1,0 +1,9 @@
+/* Summit Roofing — slate + rust, sturdy and trustworthy */
+:root {
+  --color-primary: #34495e;
+  --color-primary-dark: #22313f;
+  --color-accent: #d35400;
+  --color-accent-dark: #a84300;
+  --hero-image: linear-gradient(135deg, #22313f 0%, #34495e 55%, #4a6076 100%);
+  --hero-overlay: rgba(20, 30, 40, 0.35);
+}
