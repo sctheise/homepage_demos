@@ -25,3 +25,11 @@ Demo homepages for local service companies. One repo, all demos, deployed by Git
 ## New demo
 
 Use `/new-demo` (see `.claude/commands/new-demo.md`). It handles copy, theme, gallery, commit, push, and returns the shareable URL.
+
+## Custom demos (from Claude Design exports)
+
+When a design made in claude.ai/design can't be expressed as token overrides (different sections/layout), it becomes a **custom demo**: a self-contained folder with its own `styles.css` and assets, NOT using `shared/` (example: `richland_roofing/`). Rules:
+
+- Drop the export zip in `claudedesignexports/` (gitignored) and convert it: strip the `x-dc`/DC framework markup, turn `style-hover`/`style-focus` attributes and `{{ }}` placeholders into real CSS classes, media queries, and a small script.
+- Contact forms stay stubs; add `<meta name="robots" content="noindex">` when the demo uses a real business's name/branding.
+- If a custom demo has a section worth reusing (e.g. sticky mobile call bar, utility bar), promote it into `shared/` + `design_system/` and re-sync — don't copy it between client folders.

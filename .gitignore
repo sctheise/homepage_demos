@@ -1,0 +1,5 @@
+# Raw Claude Design export zips — converted demos are committed, sources stay local
+claudedesignexports/
+.env
+Thumbs.db
+.DS_Store
