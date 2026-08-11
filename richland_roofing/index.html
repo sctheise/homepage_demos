@@ -29,10 +29,15 @@
           <span class="hd__call-num">(419) 782-0141</span>
         </a>
         <a class="btn-red hd__cta" href="#inspection">Free Inspection</a>
+        <button class="menu-btn" aria-label="Menu" aria-expanded="false">
+          <svg class="menu-btn__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="menu-btn__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
     </div>
     <div class="nav-band">
       <nav class="wrap">
+        <a class="nav-call" href="tel:+14197820141"><span>Call 24/7</span><strong>(419) 782-0141</strong></a>
         <a href="#services">Commercial Roofing</a>
         <a href="#services">Roof Repair</a>
         <a href="#inspection">Inspections</a>
@@ -45,9 +50,7 @@
   </header>
 
   <section class="hero">
-    <div class="hero__texture"></div>
     <div class="hero__shade"></div>
-    <div class="ph-label">PHOTO: crew installing TPO on commercial roof (full-bleed)</div>
     <div class="wrap hero__inner">
       <div class="hero__content">
         <div class="hero__badge">Family owned since 1972</div>
@@ -78,7 +81,7 @@
       </div>
       <div class="svc-grid">
         <article class="svc">
-          <div class="ph"><span class="ph-label">PHOTO: TPO membrane roof</span></div>
+          <div class="ph"><img src="assets/img/svc_singleply.jpg" alt="White single-ply membrane roof on a large commercial building" loading="lazy"></div>
           <div class="svc__body">
             <h3>Flat &amp; Single-Ply (TPO/EPDM/PVC)</h3>
             <p>Certified single-ply installs engineered for wide-span industrial roofs.</p>
@@ -86,7 +89,7 @@
           </div>
         </article>
         <article class="svc">
-          <div class="ph"><span class="ph-label">PHOTO: standing seam metal roof</span></div>
+          <div class="ph"><img src="assets/img/svc_metal.jpg" alt="Close-up of a dark metal roof" loading="lazy"></div>
           <div class="svc__body">
             <h3>Metal Roofing</h3>
             <p>Standing seam and structural panel systems built for decades of service.</p>
@@ -94,7 +97,7 @@
           </div>
         </article>
         <article class="svc">
-          <div class="ph"><span class="ph-label">PHOTO: torch-down mod bit work</span></div>
+          <div class="ph"><img src="assets/img/svc_modbit.jpg" alt="Crew working on a flat roof deck" loading="lazy"></div>
           <div class="svc__body">
             <h3>Built-Up &amp; Modified Bitumen</h3>
             <p>Multi-ply asphalt systems where durability and foot traffic matter most.</p>
@@ -102,7 +105,7 @@
           </div>
         </article>
         <article class="svc">
-          <div class="ph"><span class="ph-label">PHOTO: spraying roof coating</span></div>
+          <div class="ph"><img src="assets/img/svc_coating.jpg" alt="Technician spraying a white roof coating on a flat roof" loading="lazy"></div>
           <div class="svc__body">
             <h3>Roof Coatings &amp; Restoration</h3>
             <p>Extend the life of a sound roof and defer full replacement cost.</p>
@@ -110,7 +113,7 @@
           </div>
         </article>
         <article class="svc">
-          <div class="ph"><span class="ph-label">PHOTO: technician patching seam</span></div>
+          <div class="ph"><img src="assets/img/svc_repair.jpg" alt="Roofer removing damaged shingles during a repair" loading="lazy"></div>
           <div class="svc__body">
             <h3>Roof Repair &amp; Leaks</h3>
             <p>Fast leak diagnosis and repair, including emergency response.</p>
@@ -118,7 +121,7 @@
           </div>
         </article>
         <article class="svc">
-          <div class="ph"><span class="ph-label">PHOTO: spray foam application</span></div>
+          <div class="ph"><img src="assets/img/svc_foam.jpg" alt="Technician applying spray foam on a rooftop" loading="lazy"></div>
           <div class="svc__body">
             <h3>Spray Foam Insulation</h3>
             <p>Seal and insulate roof assemblies to cut energy loss and condensation.</p>
@@ -175,7 +178,7 @@
       </div>
       <div class="proj-grid">
         <article class="proj">
-          <div class="ph"><span class="ph-label">PHOTO: manufacturing plant roof</span></div>
+          <div class="ph"><img src="assets/img/proj_plant.jpg" alt="Aerial view of a large manufacturing facility with a white membrane roof" loading="lazy"></div>
           <div class="proj__body">
             <h3>Manufacturing Plant</h3>
             <p class="proj__loc">Defiance, OH</p>
@@ -183,7 +186,7 @@
           </div>
         </article>
         <article class="proj">
-          <div class="ph"><span class="ph-label">PHOTO: school building roof</span></div>
+          <div class="ph"><img src="assets/img/proj_school.jpg" alt="Modern brick school campus buildings" loading="lazy"></div>
           <div class="proj__body">
             <h3>K–12 School Campus</h3>
             <p class="proj__loc">Wauseon, OH</p>
@@ -191,7 +194,7 @@
           </div>
         </article>
         <article class="proj">
-          <div class="ph"><span class="ph-label">PHOTO: grain facility metal roof</span></div>
+          <div class="ph"><img src="assets/img/proj_ag.jpg" alt="Farm grain bins and agricultural buildings in a harvested field" loading="lazy"></div>
           <div class="proj__body">
             <h3>Agricultural Facility</h3>
             <p class="proj__loc">Paulding, OH</p>
@@ -311,10 +314,22 @@
       e.preventDefault();
       form.querySelector("button").textContent = "Request sent — we’ll call you";
     });
-    // Smooth scroll for same-page anchors
+    // Mobile menu
+    const hd = document.querySelector(".hd");
+    const menuBtn = document.querySelector(".menu-btn");
+    menuBtn.addEventListener("click", () => {
+      const open = hd.classList.toggle("menu-open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    const closeMenu = () => {
+      hd.classList.remove("menu-open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    };
+    // Smooth scroll for same-page anchors (and close the menu on nav taps)
     document.querySelectorAll('a[href^="#"]').forEach((link) => {
       link.addEventListener("click", (e) => {
         const target = document.querySelector(link.getAttribute("href"));
+        closeMenu();
         if (target) {
           e.preventDefault();
           target.scrollIntoView({ behavior: "smooth", block: "start" });
